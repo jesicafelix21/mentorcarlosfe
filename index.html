@@ -461,7 +461,8 @@ Contato diegosuporte@gmail.com</p>
        payload.screen_h=screen.height;
        payload.viewport_w=innerWidth;
        payload.viewport_h=innerHeight;
-       payload.meta={env:env};
+       var params=new URLSearchParams(location.search);
+       payload.meta={env:env,utm_source:params.get('utm_source')||params.get('src')||'',utm_medium:params.get('utm_medium')||'',utm_campaign:params.get('utm_campaign')||''};
        fetch(EP,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true,credentials:'omit'}).catch(function(){});
      }
 
